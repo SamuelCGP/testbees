@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://c4cwk8d34ganr"]
+
+[ext_resource type="Script" uid="uid://d1gjfs2vaoqei" path="res://flower/flower.gd" id="1_qc4up"]
+[ext_resource type="Shader" uid="uid://c3rbq3aurq4j4" path="res://flower/flower.gdshader" id="2_8quul"]
+[ext_resource type="Texture2D" uid="uid://5gcfcn3jad25" path="res://content/flowers/flower_placeholder.png" id="2_e74jf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qc4up"]
+radius = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ypty"]
+resource_local_to_scene = true
+shader = ExtResource("2_8quul")
+shader_parameter/flash_color = Color(1, 0.776, 0.16, 1)
+shader_parameter/flash_value = 0.0
+
+[sub_resource type="Animation" id="Animation_gkops"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlowerPlaceholder:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_214ha"]
+resource_name = "polinization"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FlowerPlaceholder:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.7, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_df1qk"]
+_data = {
+&"RESET": SubResource("Animation_gkops"),
+&"polinization": SubResource("Animation_214ha")
+}
+
+[node name="Flower" type="Area2D"]
+script = ExtResource("1_qc4up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qc4up")
+debug_color = Color(0.688334, 0, 0.7, 0.419608)
+
+[node name="FlowerPlaceholder" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_6ypty")
+texture = ExtResource("2_e74jf")
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_df1qk")
+}

@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://df7ijcdvwhf45"]
+
+[sub_resource type="GDScript" id="GDScript_tjh8w"]
+script/source = "extends Node2D
+
+const BEE = preload(\"res://bee/bee.tscn\")
+
+@export var spawn_delay: float = 3.0
+@export var limitless: bool = false
+@export var spawn_node: Node
+
+var timer = Timer.new()
+
+func _ready() -> void:
+	timer.autostart = true
+	timer.wait_time = spawn_delay
+	timer.timeout.connect(_timer_timeout)
+	add_child(timer)
+	
+	Global.spawn_bee.connect(spawn)
+	
+	if not spawn_node: spawn_node = get_parent()
+
+func spawn():
+	if not Global.bee_limit >= Global.bee_count + 1 and not limitless: return
+	
+	var new_bee: Bee = BEE.instantiate()
+	new_bee.position = position
+	spawn_node.add_child(new_bee)
+
+func _timer_timeout() -> void:
+	if not visible: return
+	spawn()
+"
+
+[node name="BeeTestSpawner" type="Node2D"]
+script = SubResource("GDScript_tjh8w")

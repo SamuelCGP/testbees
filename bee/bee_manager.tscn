@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dg5qd0savx07l"]
+
+[ext_resource type="Script" uid="uid://clb1fkv5tabgy" path="res://bee/bee_manager.gd" id="1_qnakj"]
+
+[node name="BeeManager" type="Node2D"]
+script = ExtResource("1_qnakj")

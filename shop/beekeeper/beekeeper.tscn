@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://dwcu2yp3a1r1t"]
+
+[ext_resource type="Texture2D" uid="uid://csgc7ut3hdm1c" path="res://shop/beekeeper/beekeeper.png" id="1_tonen"]
+[ext_resource type="Texture2D" uid="uid://ys43dn58mjt6" path="res://shop/beekeeper/eyes_open.png" id="2_q38n1"]
+[ext_resource type="Texture2D" uid="uid://ce8qs1vgevm63" path="res://shop/beekeeper/eyes_almost_closed.png" id="3_t1eyp"]
+
+[sub_resource type="GDScript" id="GDScript_tonen"]
+script/source = "extends Node2D
+
+func _ready() -> void:
+	$AnimationPlayer.play(\"blink\")
+"
+
+[sub_resource type="Animation" id="Animation_w8cyn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyesOpen:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EyesAlmostClosed:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_s8nkx"]
+resource_name = "blink"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyesOpen:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EyesAlmostClosed:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0o57d"]
+_data = {
+&"RESET": SubResource("Animation_w8cyn"),
+&"blink": SubResource("Animation_s8nkx")
+}
+
+[node name="Beekeeper" type="Node2D"]
+script = SubResource("GDScript_tonen")
+
+[node name="Beekeeper" type="Sprite2D" parent="."]
+texture = ExtResource("1_tonen")
+
+[node name="EyesOpen" type="Sprite2D" parent="."]
+position = Vector2(4, -76)
+texture = ExtResource("2_q38n1")
+
+[node name="EyesAlmostClosed" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(4, -75.5)
+texture = ExtResource("3_t1eyp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0o57d")
+}

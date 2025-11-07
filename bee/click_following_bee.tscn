@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8xf0efc2ukf6"]
+
+[ext_resource type="PackedScene" uid="uid://dy3de5fhvghhk" path="res://bee/bee.tscn" id="1_y6rs7"]
+[ext_resource type="Script" uid="uid://daa525msvatj3" path="res://bee/click_following_bee.gd" id="2_5vnyl"]
+
+[node name="ClickBee" instance=ExtResource("1_y6rs7")]
+script = ExtResource("2_5vnyl")

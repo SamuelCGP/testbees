@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://v2rp41iukm2x"]
+
+[sub_resource type="GDScript" id="GDScript_lmlyk"]
+script/source = "extends Node2D
+
+const FLOWER = preload(\"res://flower/flower.tscn\")
+
+@export var spawn_delay: float = 3.0
+@export var spawn_node: Node
+
+var timer = Timer.new()
+
+func _ready() -> void:
+	timer.autostart = true
+	timer.wait_time = spawn_delay
+	timer.timeout.connect(_timer_timeout)
+	add_child(timer)
+	
+	if not spawn_node: spawn_node = get_parent()
+
+func _timer_timeout() -> void:
+	if not visible: return
+	if spawn_node.get_child_count() >= Global.flower_limit: return
+	
+	var new_flower: Flower = FLOWER.instantiate()
+	new_flower.position = Vector2(20 + randi() % (480 - 20), 20 + randi() % (270 - 20))
+	spawn_node.add_child(new_flower)
+"
+
+[node name="FlowerTestSpawner" type="Node2D"]
+script = SubResource("GDScript_lmlyk")

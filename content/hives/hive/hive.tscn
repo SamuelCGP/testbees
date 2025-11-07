@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3njw3t46408s"]
+
+[ext_resource type="Script" uid="uid://bb4cyr7n23dqw" path="res://content/hives/hive/hive.gd" id="1_hb0wm"]
+[ext_resource type="Texture2D" uid="uid://bm6hx6fpiprhd" path="res://content/hives/hive/hive.png" id="1_hwlf4"]
+
+[node name="Hive" type="Node2D"]
+script = ExtResource("1_hb0wm")
+
+[node name="Hive" type="Sprite2D" parent="."]
+texture = ExtResource("1_hwlf4")
